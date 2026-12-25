@@ -21,7 +21,7 @@
     href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="css/styles.css?v=5" />
+  <link rel="stylesheet" href="css/styles.css?v=6" />
 </head>
 <body id="top">
   <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
@@ -61,41 +61,50 @@
   </header>
 
   <main id="main">
-    <!-- 1. HERO: Sunlit Minimalist Editorial Premiere -->
+    <!-- 1. HERO: Full-Bleed Golden-Hour Billboard + Frosted Glass Trailer Card -->
     <section class="hero" id="ad" aria-labelledby="hero-title">
-      <div class="container hero__wrap">
-        <div class="hero__intro">
-          <p class="hero__eyebrow">حملة شبر أخضر • #شبر_أخضر</p>
-          <h1 id="hero-title">ابدأ بشبر.. وازرع حياة</h1>
-          <p class="hero__subtitle">مش محتاج فدان — شبر واحد في بلكونتك يفرق في هواك وشارعك ومدينتك.</p>
-        </div>
+      <div class="hero__media" aria-hidden="true">
+        <img src="assets/hero/banner.jpg" alt="" />
+      </div>
+      <div class="hero__scrim" aria-hidden="true"></div>
 
-        <div class="cinema" id="video-card">
-          <div class="cinema__frame" id="video-screen">
-            <video
-              id="ad-video"
-              preload="metadata"
-              playsinline
-              controlslist="nodownload"
-            ></video>
-            <div class="cinema__vignette" aria-hidden="true"></div>
-            <button class="cinema__play" id="video-play" type="button" aria-label="تشغيل إعلان شجرة حارتنا">
-              <span class="cinema__play-icon" aria-hidden="true">
+      <div class="container hero__layout">
+        <div class="hero__copy">
+          <p class="hero__eyebrow">حملة شبر أخضر • #شبر_أخضر</p>
+          <h1 id="hero-title">ابدأ ب<span>شبر</span>..<br />وازرع حياة</h1>
+          <p class="hero__lead">
+            مش محتاج فدان — شبر واحد في بلكونتك يلطّف الجو، ينقّي الهوا، ويرجّع اللون الأخضر لمدينتك.
+          </p>
+          <div class="hero__actions">
+            <button type="button" class="btn btn--warm" id="hero-watch-btn">
+              <span class="btn__play" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" /></svg>
               </span>
-              <span class="cinema__play-text">شاهد الإعلان</span>
+              <span>شاهد «شجرة حارتنا»</span>
             </button>
-            <span class="cinema__time" id="video-duration">02:17</span>
+            <a href="#care" class="btn btn--light-outline">ابدأ تزرع في بيتك</a>
           </div>
-          <p class="cinema__caption">
-            <strong>شجرة حارتنا</strong> — ما نقدرش نرجّع الماضي.. بس نقدر نزرع بكرة
-          </p>
         </div>
 
-        <div class="hero__actions">
-          <button type="button" class="btn btn--primary" id="hero-watch-btn">شاهد الإعلان</button>
-          <a href="#care" class="btn btn--outline">ابدأ تزرع في بيتك</a>
-        </div>
+        <button
+          type="button"
+          class="trailer-card"
+          id="video-play"
+          aria-label="تشغيل الإعلان الدرامي الرسمي شجرة حارتنا"
+        >
+          <span class="trailer-card__thumb">
+            <img src="assets/hero/ad-poster.jpg" alt="غلاف إعلان شجرة حارتنا" />
+            <span class="trailer-card__play" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" /></svg>
+            </span>
+            <span class="trailer-card__dur" id="video-duration">02:17</span>
+          </span>
+          <span class="trailer-card__meta">
+            <span class="trailer-card__tag">الإعلان الدرامي الرسمي</span>
+            <strong class="trailer-card__title">شجرة حارتنا</strong>
+            <span class="trailer-card__quote">«ما نقدرش نرجّع الماضي.. بس نقدر نزرع بكرة»</span>
+          </span>
+        </button>
       </div>
     </section>
 
@@ -232,8 +241,6 @@
 
     <!-- 8. CLOSING BANNER CTA -->
     <section class="cta-banner" aria-labelledby="cta-title">
-      <img src="assets/hero/banner.jpg" alt="" class="cta-banner__bg" loading="lazy" />
-      <div class="cta-banner__veil" aria-hidden="true"></div>
       <div class="container cta-banner__inner reveal">
         <p class="kicker kicker--on-dark">#شبر_أخضر • شاركنا شبرك</p>
         <h2 id="cta-title">صوّر شبرك الأخضر وشاركنا التجربة</h2>
@@ -287,6 +294,29 @@
     </div>
   </footer>
 
+  <!-- CINEMA VIDEO MODAL FOR MAIN AD -->
+  <div class="modal" id="ad-modal" role="dialog" aria-modal="true" aria-labelledby="ad-modal-title" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__dialog modal__dialog--video">
+      <div class="video-modal__bar">
+        <div>
+          <span class="video-modal__eyebrow">الإعلان الدرامي الرسمي</span>
+          <h3 id="ad-modal-title">شجرة حارتنا</h3>
+        </div>
+        <button type="button" class="modal__close modal__close--inline" data-close-modal aria-label="إغلاق الإعلان">×</button>
+      </div>
+      <div class="video-modal__stage">
+        <video
+          id="ad-video"
+          preload="metadata"
+          controls
+          playsinline
+          controlslist="nodownload"
+        ></video>
+      </div>
+    </div>
+  </div>
+
   <!-- LIGHTBOX MODAL FOR DESIGNS -->
   <div class="modal" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
     <div class="modal__backdrop" data-close-modal></div>
@@ -330,8 +360,8 @@
     </article>
   </div>
 
-  <script src="js/data.js?v=5"></script>
-  <script src="js/articles.js?v=5"></script>
-  <script src="js/main.js?v=5"></script>
+  <script src="js/data.js?v=6"></script>
+  <script src="js/articles.js?v=6"></script>
+  <script src="js/main.js?v=6"></script>
 </body>
 </html>

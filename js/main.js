@@ -52,7 +52,7 @@
   }
 
   /* =================================================================
-     1. HERO & CINEMA PREMIERE AD
+     1. HERO BILLBOARD & CINEMA MODAL PLAYER
      ================================================================= */
   function renderHero() {
     $("#footer-desc").textContent = SITE.description;
@@ -64,8 +64,8 @@
     ).join("");
 
     const video = $("#ad-video");
-    const frame = $("#video-screen");
-    const playBtn = $("#video-play");
+    const modal = $("#ad-modal");
+    const trailerBtn = $("#video-play");
     const watchBtn = $("#hero-watch-btn");
 
     video.poster = MAIN_AD.poster;
@@ -73,44 +73,16 @@
     video.setAttribute("aria-label", MAIN_AD.title);
     $("#video-duration").textContent = MAIN_AD.duration;
 
-    const startAd = () => {
+    const openAdModal = () => {
       pauseOtherVideos(video);
-      frame.classList.add("is-playing");
-      video.controls = true;
+      modal.hidden = false;
+      document.body.classList.add("modal-open");
       video.play().catch(() => {});
     };
 
-    playBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      startAd();
-    });
-    watchBtn.addEventListener("click", () => {
-      frame.scrollIntoView({ behavior: "smooth", block: "center" });
-      startAd();
-    });
-    frame.addEventListener("click", () => {
-      if (!video.controls) startAd();
-    });
-
-    video.addEventListener("play", () => {
-      pauseOtherVideos(video);
-      frame.classList.add("is-playing");
-      video.controls = true;
-    });
-    video.addEventListener("ended", () => {
-      frame.classList.remove("is-playing");
-      video.controls = false;
-    });
-
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(
-        (entries) =>
-          entries.forEach((e) => {
-            if (!e.isIntersecting && !video.paused) video.pause();
-          }),
-        { threshold: 0.2 }
-      ).observe(video);
-    }
+    trailerBtn.addEventListener("click", openAdModal);
+    watchBtn.addEventListener("click", openAdModal);
+    video.addEventListener("play", () => pauseOtherVideos(video));
   }
 
   /* =================================================================
@@ -416,22 +388,25 @@
       return;
     }
 
-    container.className = "articles-list";
+    container.className = "articles-grid";
     container.innerHTML = list
       .map(
         (a, idx) => `
-      <button type="button" class="article-row reveal" data-open-article="${esc(a.id)}">
-        <span class="article-row__num">0${idx + 1}</span>
-        <span class="article-row__main">
-          <span class="article-row__title">${esc(a.title)}</span>
-          <span class="article-row__meta">
-            ${a.category ? `<span>${esc(a.category)}</span>` : ""}
-            ${a.category && a.readTime ? `<span aria-hidden="true">•</span>` : ""}
-            ${a.readTime ? `<span>${esc(a.readTime)}</span>` : ""}
-          </span>
-        </span>
-        <span class="article-row__arrow" aria-hidden="true">←</span>
-      </button>`
+      <article class="article-card reveal" data-article-card="${esc(a.id)}">
+        <div class="article-card__head">
+          <span class="article-card__index">0${idx + 1}</span>
+          <div class="article-card__meta">
+            ${a.category ? `<span class="badge badge--sage">${esc(a.category)}</span>` : ""}
+            ${a.readTime ? `<span class="article-card__time">${esc(a.readTime)}</span>` : ""}
+          </div>
+        </div>
+        <h3 class="article-card__title">
+          <button type="button" class="article-card__title-btn" data-open-article="${esc(a.id)}">${esc(a.title)}</button>
+        </h3>
+        <div class="article-card__foot">
+          <button type="button" class="read-more-btn" data-open-article="${esc(a.id)}">اقرأ المقال كاملاً ←</button>
+        </div>
+      </article>`
       )
       .join("");
 
@@ -541,6 +516,9 @@
   function initModals() {
     const closeAll = () => {
       const wasArticleOpen = !$("#article-modal").hidden;
+      const adVideo = $("#ad-video");
+      if (adVideo && !adVideo.paused) adVideo.pause();
+      $("#ad-modal").hidden = true;
       $("#lightbox").hidden = true;
       $("#article-modal").hidden = true;
       document.body.classList.remove("modal-open");
