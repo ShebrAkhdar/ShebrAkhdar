@@ -61,45 +61,40 @@
   </header>
 
   <main id="main">
-    <!-- 1. HERO: True 16:9 Dramatic Ad Stage + Campaign Intro -->
+    <!-- 1. HERO: Centered Editorial Header + Clean Unobstructed 16:9 Cinema Stage -->
     <section class="hero" id="ad" aria-labelledby="hero-title">
-      <div class="container hero__grid">
-        <div class="hero__stage" id="video-card">
-          <video
-            id="ad-video"
-            preload="metadata"
-            playsinline
-            controlslist="nodownload"
-          ></video>
-          <div class="hero__veil" aria-hidden="true"></div>
-          <div class="hero__top-meta">
-            <span class="badge badge--warm">الإعلان الرسمي</span>
-            <span class="badge badge--dark" id="video-duration">02:17</span>
-          </div>
-          <button class="hero__play" id="video-play" type="button" aria-label="تشغيل إعلان شجرة حارتنا">
-            <span class="hero__play-circle" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" /></svg>
-            </span>
-            <span class="hero__play-copy">
-              <strong>شاهد إعلان «شجرة حارتنا»</strong>
-              <small>ما نقدرش نرجّع الماضي.. بس نقدر نزرع بكرة</small>
-            </span>
-          </button>
-        </div>
-
-        <div class="hero__panel reveal">
+      <div class="container hero__wrap">
+        <div class="hero__intro">
           <p class="kicker">حملة توعوية بيئية • #شبر_أخضر</p>
           <h1 id="hero-title">ابدأ ب<mark>شبر</mark>.. وازرع حياة</h1>
-          <p class="hero__promise" id="hero-promise"></p>
-          <p class="hero__desc" id="hero-desc"></p>
-          <div class="hero__actions">
-            <button type="button" class="btn btn--primary" id="hero-watch-btn">شاهد الإعلان</button>
-            <a href="#care" class="btn btn--outline">ابدأ تزرع في بيتك</a>
+          <p class="hero__subtitle" id="hero-promise"></p>
+        </div>
+
+        <div class="theater" id="video-card">
+          <div class="theater__screen" id="video-screen">
+            <video
+              id="ad-video"
+              preload="metadata"
+              playsinline
+              controlslist="nodownload"
+            ></video>
           </div>
-          <div class="hero__channels">
-            <span class="hero__channels-label">تابعنا:</span>
-            <ul class="channel-list" id="hero-social"></ul>
+          <div class="theater__bar">
+            <button class="theater__play-btn" id="video-play" type="button" aria-label="تشغيل إعلان شجرة حارتنا">
+              <span class="theater__play-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" /></svg>
+              </span>
+              <span id="video-play-label">شاهد إعلان «شجرة حارتنا»</span>
+            </button>
+            <span class="theater__quote">«ما نقدرش نرجّع الماضي.. بس نقدر نزرع بكرة»</span>
+            <span class="theater__duration" id="video-duration">02:17</span>
           </div>
+        </div>
+
+        <div class="hero__foot">
+          <a href="#care" class="btn btn--primary">ابدأ تزرع في بيتك</a>
+          <a href="#articles" class="btn btn--outline">اقرأ مقالات الحملة</a>
+          <ul class="channel-list" id="hero-social" aria-label="تابع الحملة"></ul>
         </div>
       </div>
     </section>
@@ -314,10 +309,13 @@
     </div>
   </div>
 
-  <!-- ARTICLE READER MODAL (READY FOR FUTURE ARTICLES) -->
+  <!-- ARTICLE READER MODAL -->
   <div class="modal" id="article-modal" role="dialog" aria-modal="true" aria-labelledby="article-modal-title" hidden>
     <div class="modal__backdrop" data-close-modal></div>
-    <article class="modal__dialog modal__dialog--article">
+    <article class="modal__dialog modal__dialog--article" id="article-scroll-box">
+      <div class="article-reader__progress" aria-hidden="true">
+        <span id="am-progress"></span>
+      </div>
       <button type="button" class="modal__close" data-close-modal aria-label="إغلاق المقال">×</button>
       <div class="article-reader__hero" id="am-hero">
         <img id="am-img" src="" alt="" />
@@ -326,14 +324,17 @@
         <div class="article-reader__meta">
           <span class="badge badge--sage" id="am-cat"></span>
           <span id="am-meta"></span>
+          <button type="button" class="copy-link-btn" id="am-copy-link">نسخ رابط المقال</button>
         </div>
         <h2 id="article-modal-title"></h2>
         <div class="article-reader__content" id="am-content"></div>
+        <div class="article-reader__nav" id="am-nav"></div>
       </div>
     </article>
   </div>
 
   <script src="js/data.js"></script>
+  <script src="js/articles.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

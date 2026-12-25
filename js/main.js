@@ -1,9 +1,10 @@
 /* =====================================================================
    حملة شبر أخضر — main.js
+   - Centered cinema theater player for "شجرة حارتنا"
    - Automatic discovery of any new design images in assets/posts/manifest.json
    - Single-playback video coordination across main ad & 5 reels
    - Full-screen lightbox viewer with keyboard navigation
-   - Articles section ready for user-provided articles + modal reader
+   - Rich structured Article Reader with progress bar, deep links & prev/next
    - Lazy-loaded live Facebook Page feed toggle
    ===================================================================== */
 
@@ -25,6 +26,8 @@
     drop: '<svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>',
     sun: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
     article: '<svg viewBox="0 0 24 24"><path d="M6 4h9l4 4v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M14 4v5h5M8 13h8M8 17h6"/></svg>',
+    play: '<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>',
+    pause: '<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',
     facebook: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.4H7.4V14h2.8v8h3.3z"/></svg>',
     instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
     x: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>',
@@ -48,10 +51,11 @@
     });
   }
 
-  /* 1. HERO & MAIN AD */
+  /* =================================================================
+     1. HERO & CINEMA THEATER AD
+     ================================================================= */
   function renderHero() {
     $("#hero-promise").textContent = SITE.keyPromise;
-    $("#hero-desc").textContent = SITE.description;
     $("#footer-desc").textContent = SITE.description;
     $("#year").textContent = new Date().getFullYear();
 
@@ -66,31 +70,49 @@
     ).join("");
 
     const video = $("#ad-video");
-    const stage = $("#video-card");
+    const theater = $("#video-card");
+    const screen = $("#video-screen");
     const playBtn = $("#video-play");
-    const watchBtn = $("#hero-watch-btn");
+    const playLabel = $("#video-play-label");
+    const playIcon = $(".theater__play-icon", playBtn);
 
     video.poster = MAIN_AD.poster;
     video.src = MAIN_AD.src;
     video.setAttribute("aria-label", MAIN_AD.title);
     $("#video-duration").textContent = MAIN_AD.duration;
 
-    const startAd = () => {
-      pauseOtherVideos(video);
-      stage.classList.add("is-playing");
-      video.controls = true;
-      video.play().catch(() => {});
+    const syncBarState = () => {
+      const playing = !video.paused && !video.ended;
+      theater.classList.toggle("is-playing", playing);
+      playIcon.innerHTML = playing ? icon("pause") : icon("play");
+      playLabel.textContent = playing ? "إيقاف مؤقت" : "شاهد إعلان «شجرة حارتنا»";
+      playBtn.setAttribute("aria-label", playing ? "إيقاف الإعلان مؤقتاً" : "تشغيل إعلان شجرة حارتنا");
     };
 
-    playBtn.addEventListener("click", startAd);
-    watchBtn.addEventListener("click", () => {
-      stage.scrollIntoView({ behavior: "smooth", block: "center" });
-      startAd();
+    const togglePlay = () => {
+      if (video.paused || video.ended) {
+        pauseOtherVideos(video);
+        video.controls = true;
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    };
+
+    playBtn.addEventListener("click", togglePlay);
+    screen.addEventListener("click", () => {
+      if (!video.controls) togglePlay();
     });
-    video.addEventListener("play", () => pauseOtherVideos(video));
+
+    video.addEventListener("play", () => {
+      pauseOtherVideos(video);
+      video.controls = true;
+      syncBarState();
+    });
+    video.addEventListener("pause", syncBarState);
     video.addEventListener("ended", () => {
-      stage.classList.remove("is-playing");
       video.controls = false;
+      syncBarState();
     });
 
     if ("IntersectionObserver" in window) {
@@ -104,7 +126,9 @@
     }
   }
 
-  /* 2. STATS BAND */
+  /* =================================================================
+     2. STATS BAND
+     ================================================================= */
   function renderStats() {
     $("#stats-grid").innerHTML = STATS.map(
       (s) => `
@@ -116,7 +140,9 @@
     ).join("");
   }
 
-  /* 3. REELS */
+  /* =================================================================
+     3. REELS
+     ================================================================= */
   function renderReels() {
     const rail = $("#reels-grid");
     rail.innerHTML = REELS.map(
@@ -137,7 +163,7 @@
               <span class="badge badge--dark">${esc(r.duration)}</span>
             </div>
             <button type="button" class="reel-card__play" aria-label="تشغيل ${esc(r.title)}">
-              <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>
+              ${icon("play")}
             </button>
             <span></span>
           </div>
@@ -179,7 +205,9 @@
     $("#reels-next").addEventListener("click", () => rail.scrollBy({ left: -step(), behavior: "smooth" }));
   }
 
-  /* 4. SOCIAL DESIGNS + AUTO-MANIFEST LOADER */
+  /* =================================================================
+     4. SOCIAL DESIGNS + AUTO-MANIFEST LOADER
+     ================================================================= */
   let allPosts = [...POSTS];
   let activeCategory = "all";
   let lightboxItems = [];
@@ -309,7 +337,9 @@
     });
   }
 
-  /* 5. 6-STEP PLANTING GUIDE & 6. BEGINNER PLANTS */
+  /* =================================================================
+     5. 6-STEP PLANTING GUIDE & 6. BEGINNER PLANTS
+     ================================================================= */
   function renderCareSteps() {
     $("#basics-grid").innerHTML = CARE_STEPS.map(
       (s) => `
@@ -351,10 +381,45 @@
     $("#plants-next").addEventListener("click", () => rail.scrollBy({ left: -step(), behavior: "smooth" }));
   }
 
-  /* 7. ARTICLES (EMPTY READY STATE UNTIL USER PROVIDES ARTICLES) */
+  /* =================================================================
+     7. ARTICLES GRID + RICH STRUCTURED READER MODAL
+     ================================================================= */
+  let currentArticleId = null;
+
+  function renderArticleBlocks(blocks) {
+    let html = "";
+    let inList = false;
+
+    for (const block of blocks || []) {
+      if (block.type === "li") {
+        if (!inList) {
+          html += '<ul class="article-list">';
+          inList = true;
+        }
+        html += `<li>${esc(block.text)}</li>`;
+      } else {
+        if (inList) {
+          html += "</ul>";
+          inList = false;
+        }
+        if (block.type === "h2") {
+          html += `<h3>${esc(block.text)}</h3>`;
+        } else if (block.type === "h3") {
+          html += `<h4>${esc(block.text)}</h4>`;
+        } else {
+          html += `<p>${esc(block.text)}</p>`;
+        }
+      }
+    }
+    if (inList) html += "</ul>";
+    return html;
+  }
+
   function renderArticles() {
     const container = $("#articles-grid");
-    if (!ARTICLES.length) {
+    const list = typeof ARTICLES !== "undefined" && Array.isArray(ARTICLES) ? ARTICLES : [];
+
+    if (!list.length) {
       container.innerHTML = `
         <div class="articles-empty reveal">
           <div class="articles-empty__icon" aria-hidden="true">${icon("article")}</div>
@@ -365,33 +430,64 @@
     }
 
     container.className = "articles-grid";
-    container.innerHTML = ARTICLES.map(
-      (a) => `
-      <article class="article-card reveal">
-        ${a.image ? `<div class="article-card__media"><img src="${esc(a.image)}" alt="${esc(a.title)}" loading="lazy" /></div>` : ""}
+    container.innerHTML = list
+      .map(
+        (a, idx) => `
+      <article class="article-card reveal" data-article-card="${esc(a.id)}">
+        ${
+          a.image
+            ? `<button type="button" class="article-card__media" data-open-article="${esc(a.id)}" aria-label="قراءة مقال: ${esc(a.title)}">
+                 <img src="${esc(a.image)}" alt="${esc(a.title)}" loading="lazy" />
+                 <span class="article-card__num">مقال ${idx + 1}</span>
+               </button>`
+            : ""
+        }
         <div class="article-card__body">
-          ${a.category ? `<span class="badge badge--sage">${esc(a.category)}</span>` : ""}
-          <h3>${esc(a.title)}</h3>
+          <div class="article-card__top">
+            ${a.category ? `<span class="badge badge--sage">${esc(a.category)}</span>` : ""}
+            ${a.readTime ? `<span class="article-card__time">${esc(a.readTime)}</span>` : ""}
+          </div>
+          <h3>
+            <button type="button" class="article-card__title-btn" data-open-article="${esc(a.id)}">${esc(a.title)}</button>
+          </h3>
           <p>${esc(a.excerpt)}</p>
           <div class="article-card__foot">
-            <span>${fmtDate(a.date)}${a.readTime ? ` · ${esc(a.readTime)}` : ""}</span>
-            <button type="button" class="read-more-btn" data-open-article="${esc(a.id)}">اقرأ المقال ←</button>
+            <button type="button" class="read-more-btn" data-open-article="${esc(a.id)}">اقرأ المقال كاملاً ←</button>
           </div>
         </div>
       </article>`
-    ).join("");
+      )
+      .join("");
 
     container.querySelectorAll("[data-open-article]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const art = ARTICLES.find((a) => String(a.id) === btn.dataset.openArticle);
+        const art = list.find((a) => String(a.id) === btn.dataset.openArticle);
         if (art) openArticleModal(art);
       });
     });
+
+    /* Support direct hash links like #article=green-thought */
+    const checkHash = () => {
+      const m = window.location.hash.match(/^#article=(.+)$/);
+      if (m) {
+        const found = list.find((a) => a.id === decodeURIComponent(m[1]));
+        if (found) openArticleModal(found, false);
+      }
+    };
+    checkHash();
+    window.addEventListener("hashchange", checkHash);
   }
 
-  function openArticleModal(article) {
+  function openArticleModal(article, updateHash = true) {
+    const list = typeof ARTICLES !== "undefined" && Array.isArray(ARTICLES) ? ARTICLES : [];
+    const idx = list.findIndex((a) => a.id === article.id);
+    currentArticleId = article.id;
+
     const modal = $("#article-modal");
+    const scrollBox = $("#article-scroll-box");
     const hero = $("#am-hero");
+    const copyBtn = $("#am-copy-link");
+
     if (article.image) {
       hero.hidden = false;
       $("#am-img").src = article.image;
@@ -399,17 +495,55 @@
     } else {
       hero.hidden = true;
     }
-    $("#am-cat").textContent = article.category || "مقال";
-    $("#am-meta").textContent = [fmtDate(article.date), article.readTime ? `وقت القراءة: ${article.readTime}` : ""]
-      .filter(Boolean)
-      .join(" · ");
+
+    $("#am-cat").textContent = article.category || "مقالات الحملة";
+    $("#am-meta").textContent = article.readTime || "";
     $("#article-modal-title").textContent = article.title;
-    $("#am-content").innerHTML = (article.body || []).map((para) => `<p>${esc(para)}</p>`).join("");
+    $("#am-content").innerHTML = renderArticleBlocks(article.blocks);
+    copyBtn.textContent = "نسخ رابط المقال";
+
+    /* Previous / Next article buttons */
+    const navEl = $("#am-nav");
+    const prev = idx > 0 ? list[idx - 1] : null;
+    const next = idx >= 0 && idx < list.length - 1 ? list[idx + 1] : null;
+    navEl.innerHTML = `
+      ${
+        prev
+          ? `<button type="button" class="article-nav-btn" data-nav-article="${esc(prev.id)}">
+               <small>المقال السابق →</small>
+               <span>${esc(prev.title)}</span>
+             </button>`
+          : "<span></span>"
+      }
+      ${
+        next
+          ? `<button type="button" class="article-nav-btn article-nav-btn--next" data-nav-article="${esc(next.id)}">
+               <small>← المقال التالي</small>
+               <span>${esc(next.title)}</span>
+             </button>`
+          : "<span></span>"
+      }`;
+
+    navEl.querySelectorAll("[data-nav-article]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = list.find((a) => a.id === btn.dataset.navArticle);
+        if (target) openArticleModal(target);
+      });
+    });
+
     modal.hidden = false;
     document.body.classList.add("modal-open");
+    scrollBox.scrollTop = 0;
+    $("#am-progress").style.width = "0%";
+
+    if (updateHash) {
+      history.replaceState(null, "", `#article=${encodeURIComponent(article.id)}`);
+    }
   }
 
-  /* LIGHTBOX */
+  /* =================================================================
+     LIGHTBOX & MODALS
+     ================================================================= */
   function openLightbox(items, idx) {
     lightboxItems = items;
     lightboxIdx = idx;
@@ -439,9 +573,13 @@
 
   function initModals() {
     const closeAll = () => {
+      const wasArticleOpen = !$("#article-modal").hidden;
       $("#lightbox").hidden = true;
       $("#article-modal").hidden = true;
       document.body.classList.remove("modal-open");
+      if (wasArticleOpen && window.location.hash.startsWith("#article=")) {
+        history.replaceState(null, "", "#articles");
+      }
     };
 
     document.querySelectorAll("[data-close-modal]").forEach((el) => el.addEventListener("click", closeAll));
@@ -453,6 +591,34 @@
     $("#lb-next").addEventListener("click", () => {
       lightboxIdx = (lightboxIdx + 1) % lightboxItems.length;
       updateLightbox();
+    });
+
+    /* Reading progress bar inside article modal */
+    const scrollBox = $("#article-scroll-box");
+    const prog = $("#am-progress");
+    scrollBox.addEventListener(
+      "scroll",
+      () => {
+        const max = scrollBox.scrollHeight - scrollBox.clientHeight;
+        const pct = max > 0 ? Math.min(100, (scrollBox.scrollTop / max) * 100) : 0;
+        prog.style.width = `${pct}%`;
+      },
+      { passive: true }
+    );
+
+    /* Copy direct article link */
+    const copyBtn = $("#am-copy-link");
+    copyBtn.addEventListener("click", async () => {
+      const url = `${window.location.origin}${window.location.pathname}#article=${encodeURIComponent(currentArticleId || "")}`;
+      try {
+        await navigator.clipboard.writeText(url);
+        copyBtn.textContent = "تم نسخ الرابط ✓";
+        setTimeout(() => {
+          copyBtn.textContent = "نسخ رابط المقال";
+        }, 2000);
+      } catch {
+        copyBtn.textContent = "تم تحديد الرابط";
+      }
     });
 
     document.addEventListener("keydown", (e) => {
@@ -469,7 +635,9 @@
     });
   }
 
-  /* FOOTER, NAV & REVEAL */
+  /* =================================================================
+     FOOTER, NAV & REVEAL
+     ================================================================= */
   function renderFooter() {
     $("#footer-social").innerHTML = SOCIAL.map(
       (s) =>

@@ -306,8 +306,7 @@ const PLANTS = [
   },
 ];
 
-/* المقالات — متروكة فارغة لحين إضافة مقالاتكم الخاصة */
-const ARTICLES = [];
+/* المقالات الكاملة موجودة في ملف js/articles.js */
 
 const SOCIAL = [
   { name: "فيسبوك", icon: "facebook", url: "https://fb.com/ShebrAkhdar" },
