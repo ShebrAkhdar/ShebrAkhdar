@@ -6,7 +6,7 @@
   <title>حملة شبر أخضر — ابدأ بشبر.. وازرع حياة</title>
   <meta
     name="description"
-    content="حملة شبر أخضر التوعوية لتعزيز الغطاء النباتي في المدن المصرية: الإعلان الدرامي شجرة حارتنا، فيديوهات الريلز، تصميمات السوشيال ميديا، دليل الزراعة المنزلية، ومقالات الحملة."
+    content="حملة شبر أخضر التوعوية لتعزيز الغطاء النباتي في المدن المصرية: الإعلان الدرامي شجرة حارتنا، فيديوهات الريلز، تصميمات السوشيال ميديا، ودليل الزراعة المنزلية."
   />
   <meta property="og:title" content="حملة شبر أخضر — ابدأ بشبر.. وازرع حياة" />
   <meta property="og:description" content="مش محتاج فدان، ابدأ بشبر ولو في بلكونتك.. أنت بتزرع حياة. #شبر_أخضر" />
@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="css/styles.css" />
@@ -29,7 +29,7 @@
   <header class="nav" id="nav">
     <div class="container nav__inner">
       <a href="#top" class="nav__brand" aria-label="حملة شبر أخضر — الصفحة الرئيسية">
-        <img src="assets/logo/logo.png" alt="لوجو حملة شبر أخضر" width="54" height="54" />
+        <img src="assets/logo/logo.png" alt="لوجو حملة شبر أخضر" width="48" height="48" />
         <span class="nav__brand-text">
           <strong>حملة شبر أخضر</strong>
           <small>ابدأ بشبر.. وازرع حياة</small>
@@ -41,7 +41,7 @@
         <a href="#reels">الريلز</a>
         <a href="#posts">تصميماتنا</a>
         <a href="#care">ازرع في بيتك</a>
-        <a href="#print">المطبوعات</a>
+        <a href="#plants">نباتات للبداية</a>
         <a href="#articles">المقالات</a>
       </nav>
 
@@ -61,54 +61,55 @@
   </header>
 
   <main id="main">
-    <!-- 1. HERO: Dramatic Ad "Shagaret Haretna" + Campaign Identity -->
+    <!-- 1. HERO: True 16:9 Dramatic Ad Stage + Campaign Intro -->
     <section class="hero" id="ad" aria-labelledby="hero-title">
-      <div class="hero__stage" id="video-card">
-        <video
-          id="ad-video"
-          preload="metadata"
-          playsinline
-          controlslist="nodownload"
-        ></video>
-        <div class="hero__veil" aria-hidden="true"></div>
-        <div class="hero__top-meta">
-          <span class="badge badge--warm">الإعلان الدرامي الرسمي</span>
-          <span class="badge badge--dark" id="video-duration">02:17</span>
+      <div class="container hero__grid">
+        <div class="hero__stage" id="video-card">
+          <video
+            id="ad-video"
+            preload="metadata"
+            playsinline
+            controlslist="nodownload"
+          ></video>
+          <div class="hero__veil" aria-hidden="true"></div>
+          <div class="hero__top-meta">
+            <span class="badge badge--warm">الإعلان الرسمي</span>
+            <span class="badge badge--dark" id="video-duration">02:17</span>
+          </div>
+          <button class="hero__play" id="video-play" type="button" aria-label="تشغيل إعلان شجرة حارتنا">
+            <span class="hero__play-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" /></svg>
+            </span>
+            <span class="hero__play-copy">
+              <strong>شاهد إعلان «شجرة حارتنا»</strong>
+              <small>ما نقدرش نرجّع الماضي.. بس نقدر نزرع بكرة</small>
+            </span>
+          </button>
         </div>
-        <button class="hero__play" id="video-play" type="button" aria-label="تشغيل إعلان شجرة حارتنا">
-          <span class="hero__play-circle" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" /></svg>
-          </span>
-          <span class="hero__play-copy">
-            <strong>شاهد «شجرة حارتنا»</strong>
-            <small>ما نقدرش نرجّع الماضي.. بس نقدر نزرع بكرة</small>
-          </span>
-        </button>
-      </div>
 
-      <div class="hero__panel reveal">
-        <img class="hero__logo" src="assets/logo/logo.png" alt="شعار حملة شبر أخضر" width="136" height="136" />
-        <p class="kicker">حملة توعوية بيئية • #شبر_أخضر</p>
-        <h1 id="hero-title">ابدأ ب<mark>شبر</mark>.. وازرع حياة</h1>
-        <p class="hero__promise" id="hero-promise"></p>
-        <p class="hero__desc" id="hero-desc"></p>
-        <div class="hero__actions">
-          <button type="button" class="btn btn--primary" id="hero-watch-btn">شاهد الإعلان الدرامي</button>
-          <a href="#care" class="btn btn--outline">ابدأ تزرع في بيتك</a>
-        </div>
-        <div class="hero__channels">
-          <span class="hero__channels-label">تابع الحملة:</span>
-          <ul class="channel-list" id="hero-social"></ul>
+        <div class="hero__panel reveal">
+          <p class="kicker">حملة توعوية بيئية • #شبر_أخضر</p>
+          <h1 id="hero-title">ابدأ ب<mark>شبر</mark>.. وازرع حياة</h1>
+          <p class="hero__promise" id="hero-promise"></p>
+          <p class="hero__desc" id="hero-desc"></p>
+          <div class="hero__actions">
+            <button type="button" class="btn btn--primary" id="hero-watch-btn">شاهد الإعلان</button>
+            <a href="#care" class="btn btn--outline">ابدأ تزرع في بيتك</a>
+          </div>
+          <div class="hero__channels">
+            <span class="hero__channels-label">تابعنا:</span>
+            <ul class="channel-list" id="hero-social"></ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. VERIFIED CAMPAIGN STATISTICS -->
+    <!-- 2. VERIFIED ENVIRONMENTAL STATISTICS -->
     <section class="stats-band" id="stats" aria-labelledby="stats-title">
       <div class="container">
         <div class="stats-band__head reveal">
           <p class="kicker kicker--on-dark">الواقع بالأرقام</p>
-          <h2 id="stats-title">الزراعة والمساحات الخضراء في مصر تحت التهديد</h2>
+          <h2 id="stats-title">المساحات الخضراء في مصر تحت التهديد</h2>
         </div>
         <div class="stats-grid" id="stats-grid"></div>
         <p class="stats-band__source">
@@ -177,7 +178,7 @@
         <div class="fb-embed-wrap" id="fb-embed-wrap" hidden>
           <div class="fb-embed-card">
             <div class="fb-embed-bar">
-              <span>صفحة حملة شبر أخضر المباشرة على فيسبوك</span>
+              <span>صفحة حملة شبر أخضر على فيسبوك</span>
               <a href="https://www.facebook.com/ShebrAkhdar" target="_blank" rel="noopener noreferrer">فتح في فيسبوك ↗</a>
             </div>
             <div id="fb-embed-slot" class="fb-embed-slot"></div>
@@ -186,21 +187,21 @@
       </div>
     </section>
 
-    <!-- 5. 6-STEP HOME & BALCONY PLANTING GUIDE (FROM OFFICIAL FLYER) -->
+    <!-- 5. 6-STEP HOME & BALCONY PLANTING GUIDE -->
     <section class="steps-sec" id="care" aria-labelledby="care-title">
       <div class="container">
         <div class="section-head reveal">
-          <p class="kicker kicker--on-dark">الدليل العملي من مطبوعات الحملة</p>
+          <p class="kicker kicker--on-dark">دليل الزراعة المنزلية</p>
           <h2 id="care-title">ازرع في بيتك أو بلكونتك في 6 خطوات</h2>
           <p class="section-lead section-lead--on-dark">
-            ست خطوات بسيطة من فلاير حملة شبر أخضر تحوّل أي ركن صغير أو بلكونة إلى شبر أخضر مليان حياة.
+            ست خطوات بسيطة تحوّل أي ركن صغير أو بلكونة إلى شبر أخضر مليان حياة.
           </p>
         </div>
         <ol class="steps-grid" id="basics-grid"></ol>
       </div>
     </section>
 
-    <!-- 6. BEGINNER PLANTS SHOWCASE (FROM OFFICIAL INFOGRAPHIC + SEED PACKET) -->
+    <!-- 6. BEGINNER PLANTS SHOWCASE -->
     <section class="plants-sec" id="plants" aria-labelledby="plants-title">
       <div class="container">
         <div class="section-head section-head--row reveal">
@@ -208,7 +209,7 @@
             <p class="kicker">ابدأ بنبتة واحدة</p>
             <h2 id="plants-title">هتزرع إيه أول مرة؟</h2>
             <p class="section-lead">
-              نباتات سهلة للمبتدئين بتستحمل طبيعة بيوتنا في مصر، بالإضافة لبذرة الحملة الميدانية «وردة الخنجر».
+              ست نباتات سهلة للمبتدئين بتستحمل طبيعة بيوتنا في مصر وتكبر معاك خطوة بخطوة.
             </p>
           </div>
           <div class="rail-controls" aria-label="التنقل بين النباتات">
@@ -220,40 +221,26 @@
       <div class="plants-rail" id="plants-grid" tabindex="0" aria-labelledby="plants-title"></div>
     </section>
 
-    <!-- 7. PRINT & FIELD MATERIALS (FLYER + SEED PACKET) -->
-    <section class="print-sec" id="print" aria-labelledby="print-title">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="kicker">المطبوعات والتوزيع الميداني</p>
-          <h2 id="print-title">فلاير الحملة وظرف البذور</h2>
-          <p class="section-lead">
-            مطبوعاتنا الإرشادية اللي بنوزعها ميدانياً مع عبوات البذور وفي زيارات المدارس والجامعات والشركات.
-          </p>
-        </div>
-        <div class="print-grid" id="print-grid"></div>
-      </div>
-    </section>
-
-    <!-- 8. CAMPAIGN ARTICLES + FULL READER -->
+    <!-- 7. ARTICLES (READY FOR USER-PROVIDED ARTICLES) -->
     <section class="articles-sec" id="articles" aria-labelledby="articles-title">
       <div class="container">
         <div class="section-head reveal">
-          <p class="kicker">قراءات من خطة الحملة</p>
-          <h2 id="articles-title">المقالات والتقارير</h2>
+          <p class="kicker">قراءات الحملة</p>
+          <h2 id="articles-title">المقالات</h2>
           <p class="section-lead">
-            مقالات بتشرح أبعاد نقص الغطاء الأخضر في مصر، خطة الحملة على مدار 30 يوماً، والحلول العملية للأفراد والمؤسسات.
+            مساحة مخصّصة لمقالات حملة شبر أخضر حول التشجير والبيئة والزراعة المنزلية.
           </p>
         </div>
-        <div class="articles-grid" id="articles-grid"></div>
+        <div id="articles-grid"></div>
       </div>
     </section>
 
-    <!-- 9. CLOSING BANNER CTA -->
+    <!-- 8. CLOSING BANNER CTA -->
     <section class="cta-banner" aria-labelledby="cta-title">
       <img src="assets/hero/banner.jpg" alt="" class="cta-banner__bg" loading="lazy" />
       <div class="cta-banner__veil" aria-hidden="true"></div>
       <div class="container cta-banner__inner reveal">
-        <p class="kicker kicker--on-dark">#شبر_أخضر • تحدي البلكونة</p>
+        <p class="kicker kicker--on-dark">#شبر_أخضر • شاركنا شبرك</p>
         <h2 id="cta-title">صوّر شبرك الأخضر وشاركنا التجربة</h2>
         <p>
           ازرع – اسقِ – شارك. كل قصرية زرع في بلكونتك بتلطف الجو، تنقي الهوا، وتشجّع غيرك يبدأ.
@@ -276,13 +263,20 @@
   <footer class="footer">
     <div class="container footer__inner">
       <div class="footer__brand">
-        <img src="assets/logo/logo-white.png" alt="لوجو حملة شبر أخضر" width="120" height="120" />
+        <img src="assets/logo/logo-white.png" alt="لوجو حملة شبر أخضر" width="108" height="108" />
         <p id="footer-desc"></p>
         <p class="footer__hashtag">#شبر_أخضر • #ابدأ_بشبر_وازرع_حياة</p>
       </div>
-      <div class="footer__goals">
-        <h4>أهداف الحملة (نموذج KAP)</h4>
-        <ol id="footer-goals"></ol>
+      <div class="footer__links">
+        <h4>أقسام الموقع</h4>
+        <ul>
+          <li><a href="#ad">الإعلان الرسمي «شجرة حارتنا»</a></li>
+          <li><a href="#reels">فيديوهات الريلز التوعوية</a></li>
+          <li><a href="#posts">تصميمات السوشيال ميديا</a></li>
+          <li><a href="#care">ازرع في بيتك في 6 خطوات</a></li>
+          <li><a href="#plants">نباتات سهلة للبداية</a></li>
+          <li><a href="#articles">المقالات</a></li>
+        </ul>
       </div>
       <div class="footer__social">
         <h4>تواصل معنا</h4>
@@ -298,7 +292,7 @@
     </div>
   </footer>
 
-  <!-- LIGHTBOX MODAL FOR DESIGNS & PRINT MATERIALS -->
+  <!-- LIGHTBOX MODAL FOR DESIGNS -->
   <div class="modal" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
     <div class="modal__backdrop" data-close-modal></div>
     <div class="modal__dialog modal__dialog--media">
@@ -320,12 +314,12 @@
     </div>
   </div>
 
-  <!-- ARTICLE READER MODAL -->
+  <!-- ARTICLE READER MODAL (READY FOR FUTURE ARTICLES) -->
   <div class="modal" id="article-modal" role="dialog" aria-modal="true" aria-labelledby="article-modal-title" hidden>
     <div class="modal__backdrop" data-close-modal></div>
     <article class="modal__dialog modal__dialog--article">
       <button type="button" class="modal__close" data-close-modal aria-label="إغلاق المقال">×</button>
-      <div class="article-reader__hero">
+      <div class="article-reader__hero" id="am-hero">
         <img id="am-img" src="" alt="" />
       </div>
       <div class="article-reader__body">

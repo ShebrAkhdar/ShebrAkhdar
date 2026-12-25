@@ -1,10 +1,10 @@
 /* =====================================================================
    حملة شبر أخضر — main.js
    - Automatic discovery of any new design images in assets/posts/manifest.json
-   - Single-playback video coordination across dramatic ad & 5 reels
+   - Single-playback video coordination across main ad & 5 reels
    - Full-screen lightbox viewer with keyboard navigation
-   - Interactive article reader modal
-   - Lazy-loaded live Facebook Page feed embed
+   - Articles section ready for user-provided articles + modal reader
+   - Lazy-loaded live Facebook Page feed toggle
    ===================================================================== */
 
 (function () {
@@ -24,6 +24,7 @@
     seed: '<svg viewBox="0 0 24 24"><path d="M12 20v-7M12 13c-4 0-6-3-6-7 4 0 6 3 6 7zM12 13c4 0 6-3 6-7-4 0-6 3-6 7zM5 20h14"/></svg>',
     drop: '<svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>',
     sun: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+    article: '<svg viewBox="0 0 24 24"><path d="M6 4h9l4 4v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M14 4v5h5M8 13h8M8 17h6"/></svg>',
     facebook: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.4H7.4V14h2.8v8h3.3z"/></svg>',
     instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
     x: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>',
@@ -41,29 +42,23 @@
     });
   };
 
-  /* Pause every other playing video when a new video starts */
   function pauseOtherVideos(except) {
     document.querySelectorAll("video").forEach((v) => {
-      if (v !== except && !v.paused) {
-        v.pause();
-      }
+      if (v !== except && !v.paused) v.pause();
     });
   }
 
-  /* =================================================================
-     1. HERO & MAIN DRAMATIC AD
-     ================================================================= */
+  /* 1. HERO & MAIN AD */
   function renderHero() {
     $("#hero-promise").textContent = SITE.keyPromise;
     $("#hero-desc").textContent = SITE.description;
     $("#footer-desc").textContent = SITE.description;
     $("#year").textContent = new Date().getFullYear();
 
-    const socialLinksHtml = SOCIAL.map(
+    $("#nav-social").innerHTML = SOCIAL.map(
       (s) =>
         `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(s.name)}" title="${esc(s.name)}">${icon(s.icon)}</a>`
     ).join("");
-    $("#nav-social").innerHTML = socialLinksHtml;
 
     $("#hero-social").innerHTML = SOCIAL.map(
       (s) =>
@@ -109,23 +104,19 @@
     }
   }
 
-  /* =================================================================
-     2. STATS BAND
-     ================================================================= */
+  /* 2. STATS BAND */
   function renderStats() {
     $("#stats-grid").innerHTML = STATS.map(
       (s) => `
       <article class="stat-card ${s.accent === "warm" ? "stat-card--warm" : ""} reveal">
-        <div class="stat-card__value">${esc(s.value)}</div>
+        <div class="stat-card__value ${s.ltr ? "stat-card__value--ltr" : ""}">${esc(s.value)}</div>
         <div class="stat-card__label">${esc(s.label)}</div>
         <p class="stat-card__note">${esc(s.note)}</p>
       </article>`
     ).join("");
   }
 
-  /* =================================================================
-     3. CAMPAIGN REELS
-     ================================================================= */
+  /* 3. REELS */
   function renderReels() {
     const rail = $("#reels-grid");
     rail.innerHTML = REELS.map(
@@ -183,14 +174,12 @@
       });
     });
 
-    const step = () => Math.min(rail.clientWidth * 0.8, 320);
+    const step = () => Math.min(rail.clientWidth * 0.8, 300);
     $("#reels-prev").addEventListener("click", () => rail.scrollBy({ left: step(), behavior: "smooth" }));
     $("#reels-next").addEventListener("click", () => rail.scrollBy({ left: -step(), behavior: "smooth" }));
   }
 
-  /* =================================================================
-     4. SOCIAL DESIGNS GALLERY + AUTO-MANIFEST LOADER
-     ================================================================= */
+  /* 4. SOCIAL DESIGNS + AUTO-MANIFEST LOADER */
   let allPosts = [...POSTS];
   let activeCategory = "all";
   let lightboxItems = [];
@@ -219,10 +208,10 @@
 
       if (extras.length) {
         allPosts = [...extras, ...allPosts];
-        renderPosts();
+        renderPosts(true);
       }
     } catch {
-      /* Static fallback already rendered from POSTS */
+      /* Static fallback already rendered */
     }
   }
 
@@ -253,7 +242,7 @@
       <article class="post-card reveal${immediate ? " is-visible" : ""}">
         <button type="button" class="post-card__media" data-open-post="${idx}" aria-label="تكبير تصميم: ${esc(p.title)}">
           <img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" />
-          <span class="post-card__zoom">تكبير التصميم</span>
+          <span class="post-card__zoom">تكبير</span>
         </button>
         <div class="post-card__body">
           <div class="post-card__top">
@@ -284,7 +273,7 @@
       });
     });
 
-    observeReveals(grid);
+    if (!immediate) observeReveals(grid);
   }
 
   function initLiveFacebookToggle() {
@@ -301,28 +290,26 @@
 
       if (willOpen && !loaded) {
         loaded = true;
-        const w = Math.min(500, Math.max(300, Math.floor(slot.clientWidth - 24)));
+        const w = Math.min(480, Math.max(280, Math.floor(slot.clientWidth - 20)));
         const src =
           "https://www.facebook.com/plugins/page.php?" +
           new URLSearchParams({
             href: "https://www.facebook.com/ShebrAkhdar",
             tabs: "timeline",
             width: String(w),
-            height: "580",
+            height: "540",
             small_header: "true",
             adapt_container_width: "true",
             hide_cover: "false",
             show_facepile: "false",
           }).toString();
 
-        slot.innerHTML = `<iframe title="صفحة حملة شبر أخضر على فيسبوك" src="${src}" width="${w}" height="580" style="border:none;overflow:hidden;border-radius:12px;" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>`;
+        slot.innerHTML = `<iframe title="صفحة حملة شبر أخضر على فيسبوك" src="${src}" width="${w}" height="540" style="border:none;overflow:hidden;border-radius:12px;" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>`;
       }
     });
   }
 
-  /* =================================================================
-     5. 6-STEP PLANTING GUIDE & 6. BEGINNER PLANTS
-     ================================================================= */
+  /* 5. 6-STEP PLANTING GUIDE & 6. BEGINNER PLANTS */
   function renderCareSteps() {
     $("#basics-grid").innerHTML = CARE_STEPS.map(
       (s) => `
@@ -341,13 +328,13 @@
     const rail = $("#plants-grid");
     rail.innerHTML = PLANTS.map(
       (p) => `
-      <article class="plant-card ${p.featured ? "plant-card--featured" : ""}">
+      <article class="plant-card">
         <div class="plant-card__head">
           <div>
             <h3>${esc(p.name)}</h3>
             <span class="plant-card__place">${esc(p.place)}</span>
           </div>
-          <span class="badge ${p.featured ? "badge--warm" : "badge--sage"}">${esc(p.level)}</span>
+          <span class="badge badge--sage">${esc(p.level)}</span>
         </div>
         <ul class="plant-card__specs">
           <li>${icon("sun")}<div><b>الإضاءة</b><span>${esc(p.light)}</span></div></li>
@@ -359,99 +346,44 @@
       </article>`
     ).join("");
 
-    const step = () => Math.min(rail.clientWidth * 0.85, 350);
+    const step = () => Math.min(rail.clientWidth * 0.85, 340);
     $("#plants-prev").addEventListener("click", () => rail.scrollBy({ left: step(), behavior: "smooth" }));
     $("#plants-next").addEventListener("click", () => rail.scrollBy({ left: -step(), behavior: "smooth" }));
   }
 
-  /* =================================================================
-     7. PRINT & FIELD MATERIALS
-     ================================================================= */
-  function renderPrintItems() {
-    const grid = $("#print-grid");
-    grid.innerHTML = PRINT_ITEMS.map(
-      (item, idx) => `
-      <article class="print-card reveal">
-        <button type="button" class="print-card__media" data-open-print="${idx}" aria-label="معاينة ${esc(item.title)}">
-          <img src="${esc(item.image)}" alt="${esc(item.title)}" loading="lazy" />
-        </button>
-        <div class="print-card__body">
-          <span class="badge badge--sage">${esc(item.badge)}</span>
-          <h3>${esc(item.title)}</h3>
-          <p>${esc(item.subtitle)}</p>
-          <div class="print-card__actions">
-            <button type="button" class="btn btn--outline" data-open-print="${idx}">عرض بالحجم الكامل</button>
-            ${
-              item.pdf
-                ? `<a class="btn btn--primary" href="${esc(item.pdf)}" download>تحميل PDF</a>`
-                : ""
-            }
+  /* 7. ARTICLES (EMPTY READY STATE UNTIL USER PROVIDES ARTICLES) */
+  function renderArticles() {
+    const container = $("#articles-grid");
+    if (!ARTICLES.length) {
+      container.innerHTML = `
+        <div class="articles-empty reveal">
+          <div class="articles-empty__icon" aria-hidden="true">${icon("article")}</div>
+          <h3>قريباً.. مقالات حملة شبر أخضر</h3>
+          <p>جاري تجهيز المقالات الخاصة بالحملة ونشرها هنا قريباً.</p>
+        </div>`;
+      return;
+    }
+
+    container.className = "articles-grid";
+    container.innerHTML = ARTICLES.map(
+      (a) => `
+      <article class="article-card reveal">
+        ${a.image ? `<div class="article-card__media"><img src="${esc(a.image)}" alt="${esc(a.title)}" loading="lazy" /></div>` : ""}
+        <div class="article-card__body">
+          ${a.category ? `<span class="badge badge--sage">${esc(a.category)}</span>` : ""}
+          <h3>${esc(a.title)}</h3>
+          <p>${esc(a.excerpt)}</p>
+          <div class="article-card__foot">
+            <span>${fmtDate(a.date)}${a.readTime ? ` · ${esc(a.readTime)}` : ""}</span>
+            <button type="button" class="read-more-btn" data-open-article="${esc(a.id)}">اقرأ المقال ←</button>
           </div>
         </div>
       </article>`
     ).join("");
 
-    grid.querySelectorAll("[data-open-print]").forEach((btn) => {
+    container.querySelectorAll("[data-open-article]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const idx = Number(btn.dataset.openPrint);
-        openLightbox(
-          PRINT_ITEMS.map((item) => ({
-            image: item.image,
-            title: item.title,
-            category: item.badge,
-            date: "",
-            caption: item.subtitle,
-            pdf: item.pdf,
-          })),
-          idx
-        );
-      });
-    });
-  }
-
-  /* =================================================================
-     8. ARTICLES + FULL READER MODAL
-     ================================================================= */
-  function renderArticles() {
-    const [featured, ...rest] = ARTICLES;
-    const stackHtml = rest
-      .map(
-        (a) => `
-      <article class="article-item reveal">
-        <div class="article-item__media">
-          <img src="${esc(a.image)}" alt="${esc(a.title)}" loading="lazy" />
-        </div>
-        <div class="article-item__body">
-          <span class="badge badge--sage">${esc(a.category)}</span>
-          <h4>${esc(a.title)}</h4>
-          <p>${esc(a.excerpt)}</p>
-          <div class="article-item__foot">
-            <span>${fmtDate(a.date)} · ${esc(a.readTime)}</span>
-            <button type="button" class="read-more-btn" data-open-article="${esc(a.id)}">اقرأ المقال ←</button>
-          </div>
-        </div>
-      </article>`
-      )
-      .join("");
-
-    $("#articles-grid").innerHTML = `
-      <article class="article-feature reveal">
-        <img class="article-feature__bg" src="${esc(featured.image)}" alt="" loading="lazy" />
-        <div class="article-feature__body">
-          <span class="badge badge--warm">${esc(featured.category)}</span>
-          <h3>${esc(featured.title)}</h3>
-          <p>${esc(featured.excerpt)}</p>
-          <div class="article-feature__foot">
-            <span>${fmtDate(featured.date)} · ${esc(featured.readTime)}</span>
-            <button type="button" class="read-more-btn read-more-btn--light" data-open-article="${esc(featured.id)}">اقرأ المقال كاملاً ←</button>
-          </div>
-        </div>
-      </article>
-      <div class="article-stack">${stackHtml}</div>`;
-
-    document.querySelectorAll("[data-open-article]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const art = ARTICLES.find((a) => a.id === btn.dataset.openArticle);
+        const art = ARTICLES.find((a) => String(a.id) === btn.dataset.openArticle);
         if (art) openArticleModal(art);
       });
     });
@@ -459,19 +391,25 @@
 
   function openArticleModal(article) {
     const modal = $("#article-modal");
-    $("#am-img").src = article.image;
-    $("#am-img").alt = article.title;
-    $("#am-cat").textContent = article.category;
-    $("#am-meta").textContent = `${fmtDate(article.date)} · وقت القراءة: ${article.readTime}`;
+    const hero = $("#am-hero");
+    if (article.image) {
+      hero.hidden = false;
+      $("#am-img").src = article.image;
+      $("#am-img").alt = article.title;
+    } else {
+      hero.hidden = true;
+    }
+    $("#am-cat").textContent = article.category || "مقال";
+    $("#am-meta").textContent = [fmtDate(article.date), article.readTime ? `وقت القراءة: ${article.readTime}` : ""]
+      .filter(Boolean)
+      .join(" · ");
     $("#article-modal-title").textContent = article.title;
-    $("#am-content").innerHTML = article.body.map((para) => `<p>${esc(para)}</p>`).join("");
+    $("#am-content").innerHTML = (article.body || []).map((para) => `<p>${esc(para)}</p>`).join("");
     modal.hidden = false;
     document.body.classList.add("modal-open");
   }
 
-  /* =================================================================
-     LIGHTBOX CONTROLLER
-     ================================================================= */
+  /* LIGHTBOX */
   function openLightbox(items, idx) {
     lightboxItems = items;
     lightboxIdx = idx;
@@ -490,16 +428,9 @@
     $("#lightbox-title").textContent = item.title || "";
     $("#lb-caption").textContent = item.caption || "";
 
-    const links = [];
-    if (item.url) {
-      links.push(
-        `<a class="btn btn--primary" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">فتح على المنصة ↗</a>`
-      );
-    }
-    if (item.pdf) {
-      links.push(`<a class="btn btn--warm" href="${esc(item.pdf)}" download>تحميل الفلاير PDF</a>`);
-    }
-    $("#lb-links").innerHTML = links.join("");
+    $("#lb-links").innerHTML = item.url
+      ? `<a class="btn btn--primary" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">فتح على المنصة ↗</a>`
+      : "";
 
     const single = lightboxItems.length <= 1;
     $("#lb-prev").hidden = single;
@@ -538,11 +469,8 @@
     });
   }
 
-  /* =================================================================
-     FOOTER, NAV & REVEAL
-     ================================================================= */
+  /* FOOTER, NAV & REVEAL */
   function renderFooter() {
-    $("#footer-goals").innerHTML = GOALS.map((g) => `<li>${esc(g)}</li>`).join("");
     $("#footer-social").innerHTML = SOCIAL.map(
       (s) =>
         `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(s.name)}" title="${esc(s.name)}">${icon(s.icon)}</a></li>`
@@ -571,7 +499,7 @@
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
 
-    const sectionIds = ["ad", "reels", "posts", "care", "print", "articles"];
+    const sectionIds = ["ad", "reels", "posts", "care", "plants", "articles"];
     const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
     const anchors = [...links.querySelectorAll("a")];
     if ("IntersectionObserver" in window) {
@@ -608,9 +536,15 @@
             }
           });
         },
-        { threshold: 0.1, rootMargin: "0px 0px -30px 0px" }
+        { threshold: 0.08, rootMargin: "0px 0px -20px 0px" }
       );
-    els.forEach((el) => _revealObs.observe(el));
+    els.forEach((el) => {
+      if (el.getBoundingClientRect().top < window.innerHeight) {
+        el.classList.add("is-visible");
+      } else {
+        _revealObs.observe(el);
+      }
+    });
   }
 
   document.addEventListener("DOMContentLoaded", () => {
@@ -623,7 +557,6 @@
     initLiveFacebookToggle();
     renderCareSteps();
     renderPlants();
-    renderPrintItems();
     renderArticles();
     renderFooter();
     initModals();
