@@ -1,0 +1,59 @@
+{
+  "updatedAt": "2026-12-25T16:13:23.138Z",
+  "items": [
+    {
+      "file": "01-launch.jpg",
+      "image": "assets/posts/01-launch.jpg",
+      "title": "launch",
+      "addedAt": "2026-12-25"
+    },
+    {
+      "file": "02-six-easy-plants.jpg",
+      "image": "assets/posts/02-six-easy-plants.jpg",
+      "title": "six easy plants",
+      "addedAt": "2026-12-25"
+    },
+    {
+      "file": "03-why-plant-wilts.jpg",
+      "image": "assets/posts/03-why-plant-wilts.jpg",
+      "title": "why plant wilts",
+      "addedAt": "2026-12-25"
+    },
+    {
+      "file": "04-street-shade-temp.jpg",
+      "image": "assets/posts/04-street-shade-temp.jpg",
+      "title": "street shade temp",
+      "addedAt": "2026-12-25"
+    },
+    {
+      "file": "05-vertical-planting.jpg",
+      "image": "assets/posts/05-vertical-planting.jpg",
+      "title": "vertical planting",
+      "addedAt": "2026-12-25"
+    },
+    {
+      "file": "06-city-in-10-years.jpg",
+      "image": "assets/posts/06-city-in-10-years.jpg",
+      "title": "city in 10 years",
+      "addedAt": "2026-12-25"
+    },
+    {
+      "file": "07-green-corner-institutions.jpg",
+      "image": "assets/posts/07-green-corner-institutions.jpg",
+      "title": "green corner institutions",
+      "addedAt": "2026-12-25"
+    },
+    {
+      "file": "08-green-city-planning.jpg",
+      "image": "assets/posts/08-green-city-planning.jpg",
+      "title": "green city planning",
+      "addedAt": "2026-12-25"
+    },
+    {
+      "file": "09-individual-role.jpg",
+      "image": "assets/posts/09-individual-role.jpg",
+      "title": "individual role",
+      "addedAt": "2026-12-25"
+    }
+  ]
+}
