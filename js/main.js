@@ -55,7 +55,6 @@
      1. HERO & CINEMA PREMIERE AD
      ================================================================= */
   function renderHero() {
-    $("#hero-promise").textContent = SITE.keyPromise;
     $("#footer-desc").textContent = SITE.description;
     $("#year").textContent = new Date().getFullYear();
 
@@ -417,26 +416,22 @@
       return;
     }
 
-    container.className = "articles-grid";
+    container.className = "articles-list";
     container.innerHTML = list
       .map(
         (a, idx) => `
-      <article class="article-card reveal" data-article-card="${esc(a.id)}">
-        <div class="article-card__head">
-          <span class="article-card__index">0${idx + 1}</span>
-          <div class="article-card__meta">
-            ${a.category ? `<span class="badge badge--sage">${esc(a.category)}</span>` : ""}
-            ${a.readTime ? `<span class="article-card__time">${esc(a.readTime)}</span>` : ""}
-          </div>
-        </div>
-        <h3 class="article-card__title">
-          <button type="button" class="article-card__title-btn" data-open-article="${esc(a.id)}">${esc(a.title)}</button>
-        </h3>
-        <p class="article-card__excerpt">${esc(a.excerpt)}</p>
-        <div class="article-card__foot">
-          <button type="button" class="read-more-btn" data-open-article="${esc(a.id)}">اقرأ المقال كاملاً ←</button>
-        </div>
-      </article>`
+      <button type="button" class="article-row reveal" data-open-article="${esc(a.id)}">
+        <span class="article-row__num">0${idx + 1}</span>
+        <span class="article-row__main">
+          <span class="article-row__title">${esc(a.title)}</span>
+          <span class="article-row__meta">
+            ${a.category ? `<span>${esc(a.category)}</span>` : ""}
+            ${a.category && a.readTime ? `<span aria-hidden="true">•</span>` : ""}
+            ${a.readTime ? `<span>${esc(a.readTime)}</span>` : ""}
+          </span>
+        </span>
+        <span class="article-row__arrow" aria-hidden="true">←</span>
+      </button>`
       )
       .join("");
 

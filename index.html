@@ -21,7 +21,7 @@
     href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css?v=5" />
 </head>
 <body id="top">
   <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
@@ -61,16 +61,13 @@
   </header>
 
   <main id="main">
-    <!-- 1. HERO: Atmospheric Deep-Forest Premiere Stage -->
+    <!-- 1. HERO: Sunlit Minimalist Editorial Premiere -->
     <section class="hero" id="ad" aria-labelledby="hero-title">
-      <div class="hero__bg" aria-hidden="true">
-        <img src="assets/hero/banner.jpg" alt="" />
-      </div>
       <div class="container hero__wrap">
         <div class="hero__intro">
-          <p class="hero__eyebrow">حملة شبر أخضر • مبادرة بيئية مجتمعية</p>
-          <h1 id="hero-title">ابدأ ب<span>شبر</span>.. وازرع حياة</h1>
-          <p class="hero__subtitle" id="hero-promise"></p>
+          <p class="hero__eyebrow">حملة شبر أخضر • #شبر_أخضر</p>
+          <h1 id="hero-title">ابدأ بشبر.. وازرع حياة</h1>
+          <p class="hero__subtitle">مش محتاج فدان — شبر واحد في بلكونتك يفرق في هواك وشارعك ومدينتك.</p>
         </div>
 
         <div class="cinema" id="video-card">
@@ -86,16 +83,18 @@
               <span class="cinema__play-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" /></svg>
               </span>
-              <span class="cinema__play-text">شاهد «شجرة حارتنا»</span>
+              <span class="cinema__play-text">شاهد الإعلان</span>
             </button>
             <span class="cinema__time" id="video-duration">02:17</span>
           </div>
-          <p class="cinema__caption">الإعلان الدرامي الرسمي — «ما نقدرش نرجّع الماضي.. بس نقدر نزرع بكرة»</p>
+          <p class="cinema__caption">
+            <strong>شجرة حارتنا</strong> — ما نقدرش نرجّع الماضي.. بس نقدر نزرع بكرة
+          </p>
         </div>
 
         <div class="hero__actions">
-          <button type="button" class="btn btn--warm" id="hero-watch-btn">شاهد الإعلان الرسمي</button>
-          <a href="#care" class="btn btn--light-outline">ابدأ تزرع في بيتك ↓</a>
+          <button type="button" class="btn btn--primary" id="hero-watch-btn">شاهد الإعلان</button>
+          <a href="#care" class="btn btn--outline">ابدأ تزرع في بيتك</a>
         </div>
       </div>
     </section>
@@ -104,7 +103,7 @@
     <section class="stats-band" id="stats" aria-labelledby="stats-title">
       <div class="container">
         <div class="stats-band__head reveal">
-          <p class="kicker">الواقع بالأرقام</p>
+          <p class="kicker kicker--on-dark">الواقع بالأرقام</p>
           <h2 id="stats-title">المساحات الخضراء في مصر تحت التهديد</h2>
         </div>
         <div class="stats-grid" id="stats-grid"></div>
@@ -331,8 +330,8 @@
     </article>
   </div>
 
-  <script src="js/data.js"></script>
-  <script src="js/articles.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/data.js?v=5"></script>
+  <script src="js/articles.js?v=5"></script>
+  <script src="js/main.js?v=5"></script>
 </body>
 </html>
