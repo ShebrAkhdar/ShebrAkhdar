@@ -10,7 +10,7 @@
   />
   <meta property="og:title" content="حملة شبر أخضر — ابدأ بشبر.. وازرع حياة" />
   <meta property="og:description" content="مش محتاج فدان، ابدأ بشبر ولو في بلكونتك.. أنت بتزرع حياة. #شبر_أخضر" />
-  <meta property="og:image" content="https://shebrakhdar.github.io/ShebrAkhdar/assets/hero/banner.jpg" />
+  <meta property="og:image" content="https://shebrakhdar.github.io/ShebrAkhdar/assets/hero/hero-balcony.jpg" />
   <meta property="og:url" content="https://shebrakhdar.github.io/ShebrAkhdar/" />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#245429" />
@@ -21,7 +21,7 @@
     href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="css/styles.css?v=6" />
+  <link rel="stylesheet" href="css/styles.css?v=7" />
 </head>
 <body id="top">
   <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
@@ -61,50 +61,76 @@
   </header>
 
   <main id="main">
-    <!-- 1. HERO: Full-Bleed Golden-Hour Billboard + Frosted Glass Trailer Card -->
+    <!-- 1. HERO: Sunlit Cairo Balcony Editorial Spread + Floating Ad Dock -->
     <section class="hero" id="ad" aria-labelledby="hero-title">
-      <div class="hero__media" aria-hidden="true">
-        <img src="assets/hero/banner.jpg" alt="" />
-      </div>
-      <div class="hero__scrim" aria-hidden="true"></div>
-
       <div class="container hero__layout">
         <div class="hero__copy">
-          <p class="hero__eyebrow">حملة شبر أخضر • #شبر_أخضر</p>
-          <h1 id="hero-title">ابدأ ب<span>شبر</span>..<br />وازرع حياة</h1>
+          <p class="hero__eyebrow">
+            <span class="hero__eyebrow-rule" aria-hidden="true"></span>
+            <span>حملة شبر أخضر · مصر</span>
+          </p>
+          <h1 id="hero-title">ابدأ <span>بشبر</span>..<br />وازرع حياة</h1>
           <p class="hero__lead">
             مش محتاج فدان — شبر واحد في بلكونتك يلطّف الجو، ينقّي الهوا، ويرجّع اللون الأخضر لمدينتك.
           </p>
           <div class="hero__actions">
-            <button type="button" class="btn btn--warm" id="hero-watch-btn">
-              <span class="btn__play" aria-hidden="true">
+            <button type="button" class="btn btn--forest" id="hero-watch-btn">
+              <span class="btn__play-dot" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" /></svg>
               </span>
-              <span>شاهد «شجرة حارتنا»</span>
+              <span>شاهد إعلان «شجرة حارتنا»</span>
             </button>
-            <a href="#care" class="btn btn--light-outline">ابدأ تزرع في بيتك</a>
+            <a href="#care" class="btn btn--outline">ابدأ تزرع في بيتك</a>
           </div>
+          <dl class="hero__highlights" aria-label="أبرز محتوى الحملة">
+            <div>
+              <dt>الإعلان الرسمي</dt>
+              <dd>شجرة حارتنا · 02:17</dd>
+            </div>
+            <div>
+              <dt>توعية بالأرقام</dt>
+              <dd>5 فيديوهات ريلز</dd>
+            </div>
+            <div>
+              <dt>دليل عملي</dt>
+              <dd>6 خطوات للبلكونة</dd>
+            </div>
+          </dl>
         </div>
 
-        <button
-          type="button"
-          class="trailer-card"
-          id="video-play"
-          aria-label="تشغيل الإعلان الدرامي الرسمي شجرة حارتنا"
-        >
-          <span class="trailer-card__thumb">
-            <img src="assets/hero/ad-poster.jpg" alt="غلاف إعلان شجرة حارتنا" />
-            <span class="trailer-card__play" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" /></svg>
+        <div class="hero__visual">
+          <figure class="hero__photo">
+            <img
+              src="assets/hero/hero-balcony.jpg"
+              alt="بلكونة مصرية مشمسة مزروعة بالنعناع والريحان والنباتات المنزلية في أصص فخارية"
+              width="1152"
+              height="864"
+              fetchpriority="high"
+            />
+          </figure>
+
+          <button
+            type="button"
+            class="film-dock"
+            id="video-play"
+            aria-label="تشغيل الإعلان الدرامي الرسمي شجرة حارتنا"
+          >
+            <span class="film-dock__thumb">
+              <img src="assets/hero/ad-poster.jpg" alt="غلاف إعلان شجرة حارتنا" />
+              <span class="film-dock__play" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" /></svg>
+              </span>
             </span>
-            <span class="trailer-card__dur" id="video-duration">02:17</span>
-          </span>
-          <span class="trailer-card__meta">
-            <span class="trailer-card__tag">الإعلان الدرامي الرسمي</span>
-            <strong class="trailer-card__title">شجرة حارتنا</strong>
-            <span class="trailer-card__quote">«ما نقدرش نرجّع الماضي.. بس نقدر نزرع بكرة»</span>
-          </span>
-        </button>
+            <span class="film-dock__body">
+              <span class="film-dock__top">
+                <span class="film-dock__tag">الإعلان الرسمي</span>
+                <span class="film-dock__dur" id="video-duration">02:17</span>
+              </span>
+              <strong class="film-dock__title">شجرة حارتنا</strong>
+              <span class="film-dock__hint">اضغط للمشاهدة كاملة ←</span>
+            </span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -360,8 +386,8 @@
     </article>
   </div>
 
-  <script src="js/data.js?v=6"></script>
-  <script src="js/articles.js?v=6"></script>
-  <script src="js/main.js?v=6"></script>
+  <script src="js/data.js?v=7"></script>
+  <script src="js/articles.js?v=7"></script>
+  <script src="js/main.js?v=7"></script>
 </body>
 </html>
