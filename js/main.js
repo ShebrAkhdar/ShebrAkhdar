@@ -63,6 +63,14 @@
         `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(s.name)}" title="${esc(s.name)}">${icon(s.icon)}</a>`
     ).join("");
 
+    const heroSocial = $("#hero-social");
+    if (heroSocial) {
+      heroSocial.innerHTML = SOCIAL.map(
+        (s) =>
+          `<a class="hero-social-pill" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(s.name)}">${icon(s.icon)}<span>${esc(s.icon === "x" ? "حساب X" : s.name)}</span></a>`
+      ).join("");
+    }
+
     const video = $("#ad-video");
     const modal = $("#ad-modal");
     const trailerBtn = $("#video-play");
@@ -71,7 +79,8 @@
     video.poster = MAIN_AD.poster;
     video.src = MAIN_AD.src;
     video.setAttribute("aria-label", MAIN_AD.title);
-    $("#video-duration").textContent = MAIN_AD.duration;
+    const durEl = $("#video-duration");
+    if (durEl) durEl.textContent = MAIN_AD.duration;
 
     const openAdModal = () => {
       pauseOtherVideos(video);
