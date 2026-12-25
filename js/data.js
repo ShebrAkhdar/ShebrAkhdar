@@ -18,7 +18,7 @@ const SITE = {
 
 const MAIN_AD = {
   src: "assets/video/shagaret-haretna.mp4",
-  poster: "assets/hero/ad-poster.jpg?v=8",
+  poster: "assets/hero/ad-poster.jpg?v=9",
   title: "الإعلان الرسمي «شجرة حارتنا»",
   duration: "02:17",
   quote: "ما نقدرش نرجّع الماضي.. بس نقدر نزرع بكرة.",
