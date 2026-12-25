@@ -3,7 +3,6 @@ const ARTICLES = [
   {
     "id": "green-thought",
     "category": "فكر بيئي واستدامة",
-    "image": "assets/posts/08-green-city-planning.jpg",
     "title": "نشأة الفكر الأخضر وانتشاره في الوطن العربي",
     "blocks": [
       {
@@ -181,7 +180,6 @@ const ARTICLES = [
   {
     "id": "green-egypt-history",
     "category": "تاريخ وهوية",
-    "image": "assets/posts/06-city-in-10-years.jpg",
     "title": "تاريخ مصر الأخضر",
     "blocks": [
       {
@@ -303,7 +301,6 @@ const ARTICLES = [
   {
     "id": "green-spaces-social-peace",
     "category": "صحة نفسية ومجتمع",
-    "image": "assets/posts/04-street-shade-temp.jpg",
     "title": "المساحة الخضراء وتقليل العنف الإجتماعي",
     "blocks": [
       {
@@ -453,7 +450,6 @@ const ARTICLES = [
   {
     "id": "green-generation-guide",
     "category": "تربية وأسرة",
-    "image": "assets/posts/05-vertical-planting.jpg",
     "title": "دليل عملي للأهل لبناء جيل أخضر",
     "blocks": [
       {

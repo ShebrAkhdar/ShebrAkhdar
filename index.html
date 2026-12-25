@@ -61,40 +61,41 @@
   </header>
 
   <main id="main">
-    <!-- 1. HERO: Centered Editorial Header + Clean Unobstructed 16:9 Cinema Stage -->
+    <!-- 1. HERO: Atmospheric Deep-Forest Premiere Stage -->
     <section class="hero" id="ad" aria-labelledby="hero-title">
+      <div class="hero__bg" aria-hidden="true">
+        <img src="assets/hero/banner.jpg" alt="" />
+      </div>
       <div class="container hero__wrap">
         <div class="hero__intro">
-          <p class="kicker">حملة توعوية بيئية • #شبر_أخضر</p>
-          <h1 id="hero-title">ابدأ ب<mark>شبر</mark>.. وازرع حياة</h1>
+          <p class="hero__eyebrow">حملة شبر أخضر • مبادرة بيئية مجتمعية</p>
+          <h1 id="hero-title">ابدأ ب<span>شبر</span>.. وازرع حياة</h1>
           <p class="hero__subtitle" id="hero-promise"></p>
         </div>
 
-        <div class="theater" id="video-card">
-          <div class="theater__screen" id="video-screen">
+        <div class="cinema" id="video-card">
+          <div class="cinema__frame" id="video-screen">
             <video
               id="ad-video"
               preload="metadata"
               playsinline
               controlslist="nodownload"
             ></video>
-          </div>
-          <div class="theater__bar">
-            <button class="theater__play-btn" id="video-play" type="button" aria-label="تشغيل إعلان شجرة حارتنا">
-              <span class="theater__play-icon" aria-hidden="true">
+            <div class="cinema__vignette" aria-hidden="true"></div>
+            <button class="cinema__play" id="video-play" type="button" aria-label="تشغيل إعلان شجرة حارتنا">
+              <span class="cinema__play-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" /></svg>
               </span>
-              <span id="video-play-label">شاهد إعلان «شجرة حارتنا»</span>
+              <span class="cinema__play-text">شاهد «شجرة حارتنا»</span>
             </button>
-            <span class="theater__quote">«ما نقدرش نرجّع الماضي.. بس نقدر نزرع بكرة»</span>
-            <span class="theater__duration" id="video-duration">02:17</span>
+            <span class="cinema__time" id="video-duration">02:17</span>
           </div>
+          <p class="cinema__caption">الإعلان الدرامي الرسمي — «ما نقدرش نرجّع الماضي.. بس نقدر نزرع بكرة»</p>
         </div>
 
-        <div class="hero__foot">
-          <a href="#care" class="btn btn--primary">ابدأ تزرع في بيتك</a>
-          <a href="#articles" class="btn btn--outline">اقرأ مقالات الحملة</a>
-          <ul class="channel-list" id="hero-social" aria-label="تابع الحملة"></ul>
+        <div class="hero__actions">
+          <button type="button" class="btn btn--warm" id="hero-watch-btn">شاهد الإعلان الرسمي</button>
+          <a href="#care" class="btn btn--light-outline">ابدأ تزرع في بيتك ↓</a>
         </div>
       </div>
     </section>
@@ -103,7 +104,7 @@
     <section class="stats-band" id="stats" aria-labelledby="stats-title">
       <div class="container">
         <div class="stats-band__head reveal">
-          <p class="kicker kicker--on-dark">الواقع بالأرقام</p>
+          <p class="kicker">الواقع بالأرقام</p>
           <h2 id="stats-title">المساحات الخضراء في مصر تحت التهديد</h2>
         </div>
         <div class="stats-grid" id="stats-grid"></div>
@@ -317,9 +318,6 @@
         <span id="am-progress"></span>
       </div>
       <button type="button" class="modal__close" data-close-modal aria-label="إغلاق المقال">×</button>
-      <div class="article-reader__hero" id="am-hero">
-        <img id="am-img" src="" alt="" />
-      </div>
       <div class="article-reader__body">
         <div class="article-reader__meta">
           <span class="badge badge--sage" id="am-cat"></span>

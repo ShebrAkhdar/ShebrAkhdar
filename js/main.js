@@ -52,7 +52,7 @@
   }
 
   /* =================================================================
-     1. HERO & CINEMA THEATER AD
+     1. HERO & CINEMA PREMIERE AD
      ================================================================= */
   function renderHero() {
     $("#hero-promise").textContent = SITE.keyPromise;
@@ -64,55 +64,43 @@
         `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(s.name)}" title="${esc(s.name)}">${icon(s.icon)}</a>`
     ).join("");
 
-    $("#hero-social").innerHTML = SOCIAL.map(
-      (s) =>
-        `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${icon(s.icon)}<span>${esc(s.name)}</span></a></li>`
-    ).join("");
-
     const video = $("#ad-video");
-    const theater = $("#video-card");
-    const screen = $("#video-screen");
+    const frame = $("#video-screen");
     const playBtn = $("#video-play");
-    const playLabel = $("#video-play-label");
-    const playIcon = $(".theater__play-icon", playBtn);
+    const watchBtn = $("#hero-watch-btn");
 
     video.poster = MAIN_AD.poster;
     video.src = MAIN_AD.src;
     video.setAttribute("aria-label", MAIN_AD.title);
     $("#video-duration").textContent = MAIN_AD.duration;
 
-    const syncBarState = () => {
-      const playing = !video.paused && !video.ended;
-      theater.classList.toggle("is-playing", playing);
-      playIcon.innerHTML = playing ? icon("pause") : icon("play");
-      playLabel.textContent = playing ? "إيقاف مؤقت" : "شاهد إعلان «شجرة حارتنا»";
-      playBtn.setAttribute("aria-label", playing ? "إيقاف الإعلان مؤقتاً" : "تشغيل إعلان شجرة حارتنا");
+    const startAd = () => {
+      pauseOtherVideos(video);
+      frame.classList.add("is-playing");
+      video.controls = true;
+      video.play().catch(() => {});
     };
 
-    const togglePlay = () => {
-      if (video.paused || video.ended) {
-        pauseOtherVideos(video);
-        video.controls = true;
-        video.play().catch(() => {});
-      } else {
-        video.pause();
-      }
-    };
-
-    playBtn.addEventListener("click", togglePlay);
-    screen.addEventListener("click", () => {
-      if (!video.controls) togglePlay();
+    playBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      startAd();
+    });
+    watchBtn.addEventListener("click", () => {
+      frame.scrollIntoView({ behavior: "smooth", block: "center" });
+      startAd();
+    });
+    frame.addEventListener("click", () => {
+      if (!video.controls) startAd();
     });
 
     video.addEventListener("play", () => {
       pauseOtherVideos(video);
+      frame.classList.add("is-playing");
       video.controls = true;
-      syncBarState();
     });
-    video.addEventListener("pause", syncBarState);
     video.addEventListener("ended", () => {
+      frame.classList.remove("is-playing");
       video.controls = false;
-      syncBarState();
     });
 
     if ("IntersectionObserver" in window) {
@@ -434,26 +422,19 @@
       .map(
         (a, idx) => `
       <article class="article-card reveal" data-article-card="${esc(a.id)}">
-        ${
-          a.image
-            ? `<button type="button" class="article-card__media" data-open-article="${esc(a.id)}" aria-label="قراءة مقال: ${esc(a.title)}">
-                 <img src="${esc(a.image)}" alt="${esc(a.title)}" loading="lazy" />
-                 <span class="article-card__num">مقال ${idx + 1}</span>
-               </button>`
-            : ""
-        }
-        <div class="article-card__body">
-          <div class="article-card__top">
+        <div class="article-card__head">
+          <span class="article-card__index">0${idx + 1}</span>
+          <div class="article-card__meta">
             ${a.category ? `<span class="badge badge--sage">${esc(a.category)}</span>` : ""}
             ${a.readTime ? `<span class="article-card__time">${esc(a.readTime)}</span>` : ""}
           </div>
-          <h3>
-            <button type="button" class="article-card__title-btn" data-open-article="${esc(a.id)}">${esc(a.title)}</button>
-          </h3>
-          <p>${esc(a.excerpt)}</p>
-          <div class="article-card__foot">
-            <button type="button" class="read-more-btn" data-open-article="${esc(a.id)}">اقرأ المقال كاملاً ←</button>
-          </div>
+        </div>
+        <h3 class="article-card__title">
+          <button type="button" class="article-card__title-btn" data-open-article="${esc(a.id)}">${esc(a.title)}</button>
+        </h3>
+        <p class="article-card__excerpt">${esc(a.excerpt)}</p>
+        <div class="article-card__foot">
+          <button type="button" class="read-more-btn" data-open-article="${esc(a.id)}">اقرأ المقال كاملاً ←</button>
         </div>
       </article>`
       )
@@ -485,16 +466,7 @@
 
     const modal = $("#article-modal");
     const scrollBox = $("#article-scroll-box");
-    const hero = $("#am-hero");
     const copyBtn = $("#am-copy-link");
-
-    if (article.image) {
-      hero.hidden = false;
-      $("#am-img").src = article.image;
-      $("#am-img").alt = article.title;
-    } else {
-      hero.hidden = true;
-    }
 
     $("#am-cat").textContent = article.category || "مقالات الحملة";
     $("#am-meta").textContent = article.readTime || "";
