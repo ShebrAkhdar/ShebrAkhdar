@@ -18,7 +18,7 @@ const SITE = {
 
 const MAIN_AD = {
   src: "assets/video/shagaret-haretna.mp4",
-  poster: "assets/hero/ad-poster.jpg?v=9",
+  poster: "assets/hero/ad-poster.jpg?v=10",
   title: "الإعلان الرسمي «شجرة حارتنا»",
   duration: "02:17",
   quote: "ما نقدرش نرجّع الماضي.. بس نقدر نزرع بكرة.",
@@ -37,7 +37,14 @@ const STATS = [
     ltr: true,
     accent: "green",
     label: "تراجع الخضرة بالقاهرة",
-    note: "وتراجع 12% في الإسكندرية خلال العقدين الأخيرين",
+    note: "انخفاض واضح في المساحات الخضراء بالعاصمة خلال العقدين الأخيرين",
+  },
+  {
+    value: "-12%",
+    ltr: true,
+    accent: "green",
+    label: "تراجع الخضرة بالإسكندرية",
+    note: "فقدان مستمر للغطاء النباتي والحدائق العامة خلال العقدين الأخيرين",
   },
   {
     value: "17 سم²",
@@ -45,13 +52,6 @@ const STATS = [
     accent: "warm",
     label: "نصيب الفرد ببعض المناطق",
     note: "مقابل 9 أمتار مربعة كمعيار عالمي موصى به لكل فرد",
-  },
-  {
-    value: "511 م³",
-    ltr: false,
-    accent: "green",
-    label: "نصيب الفرد من المياه سنوياً",
-    note: "بعد أن كان 985 م³ عام 1990 (حد الندرة المطلقة 500 م³)",
   },
 ];
 
